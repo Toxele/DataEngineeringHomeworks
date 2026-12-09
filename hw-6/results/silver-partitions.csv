@@ -1,0 +1,11 @@
+partition,records,file
+Record[650],2636,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-03/00000-0-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[655],3200,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-08/00000-1-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[647],1315,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2023-12/00000-2-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[649],2194,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-02/00000-3-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[656],2508,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-09/00000-4-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[654],1993,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-07/00000-5-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[652],1484,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-05/00000-6-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[653],1221,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-06/00000-7-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[651],935,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-04/00000-8-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet
+Record[648],1212,s3://hw6-lake/warehouse/silver/vacancies/data/published_month=2024-01/00000-9-067e2f76-88ed-4de3-8bf1-646b7ff628ff.parquet

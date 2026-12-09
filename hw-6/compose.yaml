@@ -1,0 +1,18 @@
+name: hw6-lakehouse
+services:
+  lakehouse:
+    image: lakehouse:hw6
+    build: .
+    mem_limit: 5g
+    cpus: 3
+    env_file: .env
+    environment:
+      PYSPARK_SUBMIT_ARGS: --driver-memory 2g pyspark-shell
+      SPARK_LOCAL_IP: 127.0.0.1
+    volumes:
+      - ../it_vacancies_2024.csv:/input/vacancies.csv:ro
+      - ../hw-3/artifacts/mr_combiner_1:/reference:ro
+      - ./artifacts/state:/state
+      - ./results:/results
+      - ./logs:/logs
+      - ./tests:/tests:ro
