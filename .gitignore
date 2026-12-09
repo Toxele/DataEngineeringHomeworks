@@ -45,3 +45,8 @@ __pycache__/
 /hw-5/report/*.log
 /hw-5/report/*.out
 /hw-5/report/build-*.txt
+/hw-6/.env
+/hw-6/artifacts/
+/hw-6/explanation.md
+/hw-6/report/
+/hw-6/logs/

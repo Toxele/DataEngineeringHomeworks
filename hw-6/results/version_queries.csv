@@ -1,0 +1,7 @@
+version,stack_size,stacks,published_medians,threshold
+hw3,1,2233,131,30
+hw3,2,30809,662,30
+hw3,3,198197,1330,30
+current,1,2233,291,10
+current,2,30809,2038,10
+current,3,198197,6121,10

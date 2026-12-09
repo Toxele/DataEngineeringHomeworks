@@ -1,0 +1,6 @@
+table,rows,columns,files,partition,location,snapshot_id
+bronze.vacancies,229388,23,15,[],s3://hw6-lake/warehouse/bronze/vacancies,4571570290440261348
+silver.vacancies,18698,13,10,"[
+  1000: published_month: month(5)
+]",s3://hw6-lake/warehouse/silver/vacancies,32336020616019028
+gold.skills,231239,8,1,[],s3://hw6-lake/warehouse/gold/skills,1466527530771511386
