@@ -1,0 +1,5 @@
+pyiceberg[sql-sqlite,pyarrow]==0.10.0
+pyarrow==21.0.0
+boto3==1.43.4
+confluent-kafka==2.12.0
+snowballstemmer==3.0.1

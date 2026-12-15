@@ -1,0 +1,6 @@
+**
+!requirements.txt
+!streaming/
+!streaming/*.py
+!schemas/
+!schemas/*.json
