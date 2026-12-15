@@ -1,0 +1,4 @@
+stage,group,topic,partition,committed,log_end,lag
+stopped,hw7-decision,vacancies,0,82,150,68
+paused,hw7-decision,vacancies,0,82,150,68
+finished,hw7-decision,vacancies,0,150,150,0

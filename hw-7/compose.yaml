@@ -1,0 +1,108 @@
+name: hw7-streaming
+
+x-worker: &worker
+  image: vacancy-stream:hw7
+  build: .
+  env_file: .env
+  environment:
+    KAFKA_BOOTSTRAP: kafka:9092
+  volumes:
+    - ../hw-6/artifacts/state:/state
+    - ./artifacts:/work
+    - ./results:/results
+    - ./logs:/logs
+    - ./tests:/tests:ro
+  mem_limit: 512m
+
+services:
+  storage:
+    image: rustfs/rustfs@sha256:1803faef57627e2d9c2e7d89d655d712ddded5389040054987163043fecb6a3c
+    mem_limit: 768m
+    environment:
+      RUSTFS_ACCESS_KEY: ${AWS_ACCESS_KEY_ID}
+      RUSTFS_SECRET_KEY: ${AWS_SECRET_ACCESS_KEY}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: :9000
+      RUSTFS_CONSOLE_ENABLE: "false"
+    volumes:
+      - ./artifacts/storage:/data
+
+  kafka:
+    image: confluentinc/cp-kafka@sha256:620734d9fc0bb1f9886932e5baf33806074469f40e3fe246a3fdbb59309535fa
+    hostname: kafka
+    mem_limit: 1g
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_OFFSETS_TOPIC_NUM_PARTITIONS: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_NUM_PARTITIONS: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx384m
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: [CMD, kafka-topics, --bootstrap-server, kafka:9092, --list]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  backend:
+    image: vacancy-stream:hw7
+    build: .
+    command: [backend]
+    mem_limit: 256m
+    environment:
+      INFERENCE_DELAY: "1.2"
+    volumes:
+      - ./logs:/logs
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  producer:
+    <<: *worker
+    command: [producer]
+
+  decision:
+    <<: *worker
+    command: [decision]
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      BACKEND_URL: http://backend:8080/predict
+    depends_on:
+      kafka:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+
+  sink:
+    <<: *worker
+    command: [sink]
+    depends_on:
+      kafka:
+        condition: service_healthy
+
+  tools:
+    <<: *worker
+    command: [prepare]
+    mem_limit: 2g
+
+  monitor:
+    <<: *worker
+    command: [monitor]
+
+volumes:
+  kafka-data:

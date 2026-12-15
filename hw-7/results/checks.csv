@@ -1,0 +1,16 @@
+check,value
+rows,150
+missing,0
+duplicates,0
+source,silver.vacancies
+table,gold.streaming_answers
+wall_seconds,404.079597
+pause_seconds,152.875
+overall_per_minute,22.27283947721815
+active_per_minute,35.82736983113411
+model,rules-snowball-v1
+delay_seconds,1.2
+resume_offset,82
+saved_offset,82
+decision_per_minute,48.095768315931736
+selection_matches_silver,True

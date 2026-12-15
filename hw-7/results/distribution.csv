@@ -1,0 +1,10 @@
+field,value,count
+grade,junior,21
+grade,lead,1
+grade,middle,9
+grade,senior,16
+grade,unknown,103
+work_format,гибрид,32
+work_format,не указано,29
+work_format,офис,31
+work_format,удалённо,58
