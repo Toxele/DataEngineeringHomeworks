@@ -1,0 +1,21 @@
+name: rk1-spark
+
+services:
+  study:
+    image: spark-study:rk1
+    build: .
+    mem_limit: 2500m
+    cpus: 2
+    environment:
+      PYSPARK_SUBMIT_ARGS: --driver-memory 1g pyspark-shell
+      SPARK_LOCAL_IP: 127.0.0.1
+      SPARK_LOCAL_HOSTNAME: localhost
+      PYSPARK_PYTHON: /usr/local/bin/python
+      MPLBACKEND: Agg
+    ports:
+      - 127.0.0.1:4048:4040
+    volumes:
+      - ${SILVER_INPUT:-../hw-6/artifacts/state/silver-vacancies-output}:/input/silver:ro
+      - .:/study
+      - ../hw-6/lakehouse/gold.py:/reference/gold.py:ro
+      - ${STATE_INPUT:-../hw-6/artifacts/state}:/reference/state:ro
